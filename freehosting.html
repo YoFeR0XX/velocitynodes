@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Minecraft Server Hosting - VelocityNodes</title>
+    <link rel="icon" type="image/webp" href="https://iili.io/K1JQWNa.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #9333ea;
+            --dark-purple: #6b21a8;
+            --light-purple: #c084fc;
+            --accent-purple: #a855f7;
+            --bg-dark: #0a0a0a;
+            --bg-darker: #000000;
+            --text-light: #e9d5ff;
+            --text-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1a0033 50%, var(--bg-dark) 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(147, 51, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(192, 132, 252, 0.05) 0%, transparent 50%);
+            animation: floatingGradient 20s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes floatingGradient {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-20px, -20px) rotate(120deg); }
+            66% { transform: translate(20px, -10px) rotate(240deg); }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+            border-bottom: 1px solid rgba(147, 51, 234, 0.3);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--light-purple), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-purple);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 60px 5% 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--text-white), var(--light-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease infinite;
+            font-family: 'Roboto', Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .intro-section {
+            text-align: center;
+            padding: 40px 5%;
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.1), rgba(0, 0, 0, 0.5));
+            margin-bottom: 60px;
+            border-radius: 15px;
+            border: 1px solid rgba(147, 51, 234, 0.3);
+        }
+
+        .intro-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .create-server-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary-purple), var(--dark-purple));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .create-server-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(147, 51, 234, 0.4);
+        }
+
+        /* Reward Sections */
+        .rewards-section {
+            padding: 60px 5%;
+            margin-bottom: 40px;
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reward-card {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.15), rgba(0, 0, 0, 0.7));
+            border: 1px solid rgba(147, 51, 234, 0.4);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: zoomIn 0.6s ease backwards;
+        }
+        
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .reward-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(147, 51, 234, 0.4);
+            border-color: var(--light-purple);
+        }
+
+        .reward-name {
+            font-size: 1.8rem;
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+            font-family: 'Roboto', Arial, sans-serif;
+            font-weight: 300;
+        }
+
+        .reward-specs {
+            font-size: 1.1rem;
+            color: var(--light-purple);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .reward-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .reward-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(147, 51, 234, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .reward-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* Boost Section */
+        .boost-grid {
+            max-width: 800px;
+        }
+
+        /* Partnership Section */
+        .partnership-section {
+            padding: 60px 5%;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.1), rgba(0, 0, 0, 0.5));
+            border-radius: 15px;
+            border: 1px solid rgba(147, 51, 234, 0.3);
+            margin-bottom: 60px;
+        }
+
+        .partnership-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .description {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            opacity: 0.8;
+            margin-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .discord-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #5865F2, #404EED);
+    box-shadow: 0 8px 25px rgba(88, 101, 242, 0.5);
+    transition: all 0.3s ease;
+}
+
+.discord-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(88, 101, 242, 0.7);
+}
+
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-darker);
+            border-top: 1px solid rgba(147, 51, 234, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title { font-size: 2rem; }
+            .nav-links { display: none; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-content {
+            animation: fadeInUp 1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">VelocityNodes</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#plans">Plans</a></li>
+                <li><a href="https://discord.gg/kkD3XTf3A9">Discord</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Introduction Section -->
+        <div class="intro-section">
+            <h1 class="section-title">Ways to Get a Free Minecraft Server</h1>
+            <p>Start your gaming journey with our free 2GB server featuring 100% CPU allocation and 24/7 expert support! Want to unlock even more powerful resources? Simply invite friends to our Discord community to earn upgrades. Join our Discord server today to discover all the exciting ways to enhance your free hosting experience!</p>
+            <a href="https://dash.velocitynodes.site" class="create-server-btn">Create a Free Server</a>
+        </div>
+
+        <!-- Invite Rewards Section -->
+        <section class="rewards-section">
+            <h2 class="section-title">Invite Rewards</h2>
+            <div class="rewards-grid">
+                <div class="reward-card">
+                    <div class="reward-name">4 Invites</div>
+                    <ul class="reward-features">
+                        <li>⚡ <strong>RAM:</strong> 4GB</li>
+                        <li>🖥️ <strong>CPU:</strong> 150%</li>
+                        <li>💾 <strong>Disk:</strong> 15GB</li>
+                    </ul>
+                </div>
+
+                <div class="reward-card">
+                    <div class="reward-name">6 Invites</div>
+                     <ul class="reward-features">
+                        <li>⚡ <strong>RAM:</strong> 6GB</li>
+                        <li>🖥️ <strong>CPU:</strong> 200%</li>
+                        <li>💾 <strong>Disk:</strong> 20GB</li>
+                    </ul>
+                </div>
+
+                <div class="reward-card">
+                    <div class="reward-name">8 Invites</div>
+                    <ul class="reward-features">
+                        <li>⚡ <strong>RAM:</strong> 8GB</li>
+                        <li>🖥️ <strong>CPU:</strong> 250%</li>
+                        <li>💾 <strong>Disk:</strong> 25GB</li>
+                    </ul>
+                </div>
+
+                <div class="reward-card">
+                    <div class="reward-name">10 Invites</div>
+                    <ul class="reward-features">
+                        <li>⚡ <strong>RAM:</strong> 10GB</li>
+                        <li>🖥️ <strong>CPU:</strong> 250%</li>
+                        <li>💾 <strong>Disk:</strong> 30GB</li>
+                    </ul>
+                </div>
+
+                <div class="reward-card">
+                    <div class="reward-name">12 Invites</div>
+                    <ul class="reward-features">
+                       <li>⚡ <strong>RAM:</strong> 12GB</li>
+                        <li>🖥️ <strong>CPU:</strong> 300%</li>
+                        <li>💾 <strong>Disk:</strong> 40GB</li>
+                    </ul>
+                </div>
+
+                <div class="reward-card">
+                    <div class="reward-name">16 Invites</div>
+                    <ul class="reward-features">
+                        <li>⚡ <strong>RAM:</strong> 16GB</li>
+                        <li>🖥️ <strong>CPU:</strong> 350%</li>
+                        <li>💾 <strong>Disk:</strong> 60GB</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="description">Once you complete the invites or need assistance with this process, please create a support ticket in our Discord server for further guidance.</p>
+        </section>
+
+        <!-- Boost Rewards Section -->
+        <section class="rewards-section">
+            <h2 class="section-title">Boost Rewards</h2>
+            <div class="rewards-grid boost-grid">
+                <div class="reward-card">
+                    <div class="reward-name">
+  <img src="https://cdn3.emoji.gg/emojis/5044-evolving-badge-nitro-3-months.png" alt="Boost Icon" width="40" height="40" style="vertical-align: middle;">
+  1 Boosts
+</div>
+
+                    <ul class="reward-features">
+                       <li>⚡ <strong>RAM:</strong> 4GB</li>
+                        <li>🖥️ <strong>CPU:</strong> 100%</li>
+                        <li>💾 <strong>Disk:</strong> 20GB</li>
+                        <li>⭐ <strong>Valid:</strong> Until boost expires</li>
+                    </ul>
+                </div>
+
+                <div class="reward-card">
+                    <div class="reward-name">
+  <img src="https://cdn3.emoji.gg/emojis/5044-evolving-badge-nitro-3-months.png" alt="Boost Icon" width="40" height="40" style="vertical-align: middle;">
+  2 Boosts
+</div>
+
+                    <ul class="reward-features">
+                        <li>⚡ <strong>RAM:</strong> 6GB</li>
+                        <li>🖥️ <strong>CPU:</strong> 150%</li>
+                        <li>💾 <strong>Disk:</strong> 30GB</li>
+                        <li>⭐ <strong>Valid:</strong> Until boost expires</li>
+                    </ul>
+                </div>
+            </div>
+             <p class="description">Boost our discord server to claim powerful servers for free. Create a ticket to claim.</p>
+            <!-- Join Discord Button -->
+            <div style="text-align:center; margin-top: 2rem;">
+                <a href="https://discord.gg/GMhyHcdN2a" target="_blank" class="discord-btn">
+                    Join Our Discord
+                </a>
+            </div>
+        </section>
+
+        <!-- Partnership Section -->
+        <section class="partnership-section">
+            <h2 class="section-title">Partnership Opportunities</h2>
+            <p>We welcome partnerships with content creators, communities, and organizations. By promoting VelocityNodes through your channels, you'll receive access to dedicated server resources. Please create a support ticket in our Discord server to discuss partnership opportunities and learn more about our collaboration benefits.</p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 VelocityNodes. All rights reserved. | Powered by passion for gaming 🎮</p>
+    </footer>
+</body>
+</html>
+
